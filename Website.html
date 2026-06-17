@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumière Hair Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal: #1C1C1E;
+      --ivory: #F7F3EE;
+      --rose-gold: #C9956A;
+      --sage: #8A9E8C;
+      --cream: #EDE8E0;
+      --text-muted: #6B6560;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 48px;
+      background: rgba(247,243,238,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,149,106,0.15);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--rose-gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose-gold); }
+    .nav-book {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--charcoal);
+      padding: 10px 24px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-book:hover { background: var(--rose-gold); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.3s; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 64px 80px 64px;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 24px;
+    }
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--charcoal);
+      margin-bottom: 28px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--rose-gold);
+    }
+    .hero-sub {
+      font-size: 0.97rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 380px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 28px; }
+    .btn-primary {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--charcoal);
+      padding: 14px 32px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--rose-gold); }
+    .btn-ghost {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      border-bottom: 1px solid var(--charcoal);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--rose-gold); border-color: var(--rose-gold); }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image-inner {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(160deg, rgba(201,149,106,0.15) 0%, transparent 50%),
+        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80') center/cover no-repeat;
+    }
+    .hero-badge {
+      position: absolute; bottom: 40px; left: -20px;
+      background: var(--ivory);
+      padding: 20px 28px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+    .hero-badge-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--rose-gold);
+      line-height: 1;
+    }
+    .hero-badge-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── SCISSOR DIVIDER ── */
+    .scissor-divider {
+      display: flex; align-items: center; gap: 0;
+      padding: 0 48px;
+      overflow: hidden;
+    }
+    .scissor-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.9s cubic-bezier(0.4,0,0.2,1);
+    }
+    .scissor-line.animate { transform: scaleX(1); }
+    .scissor-icon {
+      padding: 0 18px;
+      font-size: 1.3rem;
+      color: var(--rose-gold);
+      transform: rotate(-45deg);
+      display: inline-block;
+    }
+
+    /* ── SERVICES ── */
+    #services { padding: 96px 64px; background: var(--ivory); }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 14px;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--charcoal);
+      max-width: 520px;
+      margin-bottom: 56px;
+    }
+    .section-heading em { font-style: italic; color: var(--rose-gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--cream);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--rose-gold);
+      transition: width 0.4s;
+    }
+    .service-card:hover { background: var(--charcoal); }
+    .service-card:hover .service-title,
+    .service-card:hover .service-desc,
+    .service-card:hover .service-price { color: var(--ivory); }
+    .service-card:hover::after { width: 100%; }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      color: var(--rose-gold);
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+    }
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+    .service-desc {
+      font-size: 0.87rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      transition: color 0.3s;
+    }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--charcoal);
+    }
+    .about-image {
+      min-height: 560px;
+      background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80') center/cover no-repeat;
+      position: relative;
+    }
+    .about-image-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,149,106,0.25), transparent);
+    }
+    .about-content {
+      padding: 80px 64px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-content .section-eyebrow { color: var(--rose-gold); }
+    .about-content .section-heading { color: var(--ivory); max-width: 100%; }
+    .about-content .section-heading em { color: var(--rose-gold); }
+    .about-body {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: rgba(247,243,238,0.7);
+      line-height: 1.85;
+      margin-bottom: 40px;
+      max-width: 460px;
+    }
+    .about-stats {
+      display: flex; gap: 48px; margin-bottom: 40px;
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--rose-gold);
+      line-height: 1;
+    }
+    .about-stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(247,243,238,0.5);
+      margin-top: 4px;
+    }
+
+    /* ── PORTFOLIO ── */
+    #portfolio { padding: 96px 48px; background: var(--cream); }
+    .portfolio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      padding: 0 16px;
+    }
+    .portfolio-filters {
+      display: flex; gap: 24px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.77rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--charcoal);
+      border-bottom-color: var(--rose-gold);
+    }
+
+    .portfolio-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .portfolio-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .portfolio-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    .portfolio-item:hover img { transform: scale(1.06); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,28,30,0.75) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex; align-items: flex-end;
+      padding: 24px;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ivory);
+      font-weight: 300;
+    }
+    .portfolio-sublabel {
+      font-size: 0.72rem;
+      color: var(--rose-gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(28,28,30,0.96);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 88vh;
+      max-width: 88vw;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute; top: 28px; right: 36px;
+      font-size: 2rem; color: var(--ivory);
+      background: none; border: none; cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── TEAM ── */
+    #team { padding: 96px 64px; background: var(--ivory); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+    }
+    .team-card { text-align: center; }
+    .team-photo {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      margin-bottom: 20px;
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+    .team-card:hover .team-photo { filter: grayscale(0%); }
+    .team-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+    }
+    .team-bio {
+      font-size: 0.86rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 96px 64px; background: var(--cream); }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .testimonial-card {
+      background: var(--ivory);
+      padding: 40px 36px;
+    }
+    .testimonial-stars {
+      color: var(--rose-gold);
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── BOOKING ── */
+    #booking {
+      background: var(--charcoal);
+      padding: 96px 64px;
+      text-align: center;
+    }
+    #booking .section-heading {
+      color: var(--ivory);
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+    #booking .section-heading em { color: var(--rose-gold); }
+    .booking-sub {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: rgba(247,243,238,0.6);
+      margin-bottom: 44px;
+    }
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 2px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .booking-form input, .booking-form select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.87rem;
+      color: var(--charcoal);
+      background: var(--ivory);
+      border: none;
+      padding: 16px 20px;
+      outline: none;
+      width: 100%;
+    }
+    .booking-form input::placeholder { color: var(--text-muted); }
+    .btn-book {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--rose-gold);
+      border: none;
+      padding: 16px 28px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-book:hover { background: #b8844f; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111113;
+      color: rgba(247,243,238,0.5);
+      padding: 60px 64px 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--ivory);
+      margin-bottom: 14px;
+      display: block;
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--rose-gold); }
+    .footer-tagline {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-col-title {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(247,243,238,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--rose-gold); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(247,243,238,0.08);
+      padding-top: 28px;
+      font-size: 0.78rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links, .nav-book { display: none; }
+      .hamburger { display: flex; }
+
+      #home { grid-template-columns: 1fr; min-height: auto; }
+      .hero-text { padding: 60px 28px 40px; }
+      .hero-image { min-height: 55vw; display: block; }
+      .hero-badge { left: 16px; bottom: 20px; }
+
+      #services { padding: 60px 24px; }
+      .services-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      #about { grid-template-columns: 1fr; }
+      .about-image { min-height: 300px; }
+      .about-content { padding: 56px 28px; }
+      .about-stats { gap: 28px; }
+
+      #portfolio { padding: 60px 16px; }
+      .portfolio-grid { columns: 2; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 20px; padding: 0; }
+
+      .team-grid { grid-template-columns: 1fr; gap: 40px; }
+      .testimonial-grid { grid-template-columns: 1fr; gap: 2px; }
+      #team, #testimonials, #booking { padding: 60px 24px; }
+
+      .booking-form { grid-template-columns: 1fr; }
+
+      footer { padding: 48px 24px 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (max-width: 520px) {
+      .portfolio-grid { columns: 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scissor-line { transition: none; }
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Lumière<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#booking">Book Now</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Reserve</a>
+  <button class="hamburger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" style="display:none; position:fixed; top:68px; left:0; right:0; background:var(--ivory); z-index:99; padding:28px 28px 36px; border-bottom:1px solid var(--cream);">
+  <ul style="list-style:none; display:flex; flex-direction:column; gap:20px;">
+    <li><a href="#services" style="font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:none;" onclick="toggleMenu()">Services</a></li>
+    <li><a href="#portfolio" style="font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:none;" onclick="toggleMenu()">Portfolio</a></li>
+    <li><a href="#team" style="font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:none;" onclick="toggleMenu()">Our Team</a></li>
+    <li><a href="#booking" style="font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:none;" onclick="toggleMenu()">Book Now</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text fade-up">
+    <p class="hero-eyebrow">Paris-trained · Established 2014</p>
+    <h1 class="hero-headline">Where hair becomes <em>art</em></h1>
+    <p class="hero-sub">Precision cuts, couture colour, and transformative treatments — crafted by stylists who believe your hair should be the most beautiful thing you wear.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">Book a Session</a>
+      <a href="#portfolio" class="btn-ghost">View Portfolio</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-num">12+</div>
+      <div class="hero-badge-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCISSOR DIVIDER -->
+<div class="scissor-divider" id="div1">
+  <div class="scissor-line" id="line1a"></div>
+  <span class="scissor-icon">✂</span>
+  <div class="scissor-line" id="line1b"></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fade-up">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-heading">Services tailored to <em>your</em> story</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">— 01</div>
+      <h3 class="service-title">Precision Cut</h3>
+      <p class="service-desc">A bespoke cut that honours your hair's texture, face shape, and lifestyle — never templated, always intentional.</p>
+      <div class="service-price">From ₹1,200</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">— 02</div>
+      <h3 class="service-title">Colour & Balayage</h3>
+      <p class="service-desc">Hand-painted balayage, full colour, or creative panels — we blend science and artistry for dimension that lasts.</p>
+      <div class="service-price">From ₹3,500</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">— 03</div>
+      <h3 class="service-title">Keratin Treatment</h3>
+      <p class="service-desc">Brazilian keratin smoothing that eliminates frizz and restores silk-like softness for up to 5 months.</p>
+      <div class="service-price">From ₹5,000</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">— 04</div>
+      <h3 class="service-title">Scalp Ritual</h3>
+      <p class="service-desc">A 60-minute scalp detox and hydration treatment — the foundation of healthy, luminous growth.</p>
+      <div class="service-price">From ₹1,800</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">— 05</div>
+      <h3 class="service-title">Bridal Styling</h3>
+      <p class="service-desc">Trial + wedding-day styling with a dedicated senior stylist. Timeless updos or cascading curls — your vision, perfected.</p>
+      <div class="service-price">From ₹8,000</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">— 06</div>
+      <h3 class="service-title">Hair Extensions</h3>
+      <p class="service-desc">Remy human-hair extensions bonded or taped for undetectable length and volume. Consultation included.</p>
+      <div class="service-price">From ₹12,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCISSOR DIVIDER -->
+<div class="scissor-divider" id="div2">
+  <div class="scissor-line" id="line2a"></div>
+  <span class="scissor-icon">✂</span>
+  <div class="scissor-line" id="line2b"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image">
+    <div class="about-image-overlay"></div>
+  </div>
+  <div class="about-content fade-up">
+    <p class="section-eyebrow">Our Philosophy</p>
+    <h2 class="section-heading">Hair is the <em>frame</em> of your face — we take that seriously</h2>
+    <p class="about-body">Lumière was founded on a single conviction: that great hair begins with great listening. Before a single scissor opens, our stylists sit with you — learning your routine, your texture, your aspirations. We believe in honest consultations and techniques that work with your hair, not against it.</p>
+    <div class="about-stats">
+      <div>
+        <div class="about-stat-num">4,800+</div>
+        <div class="about-stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="about-stat-num">12</div>
+        <div class="about-stat-label">Master Stylists</div>
+      </div>
+      <div>
+        <div class="about-stat-num">98%</div>
+        <div class="about-stat-label">Rebooking Rate</div>
+      </div>
+    </div>
+    <a href="#booking" class="btn-primary" style="align-self:flex-start">Book a Consultation</a>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header fade-up">
+    <div>
+      <p class="section-eyebrow">Portfolio</p>
+      <h2 class="section-heading" style="margin-bottom:0">Our finest <em>transformations</em></h2>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" onclick="filterPortfolio('all', this)">All</button>
+      <button class="filter-btn" onclick="filterPortfolio('colour', this)">Colour</button>
+      <button class="filter-btn" onclick="filterPortfolio('cut', this)">Cut</button>
+      <button class="filter-btn" onclick="filterPortfolio('bridal', this)">Bridal</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item" data-cat="colour" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=600&q=80" alt="Balayage transformation" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Colour</div>
+          <div class="portfolio-label">Sun-kissed Balayage</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="cut" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80" alt="Precision bob cut" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Cut</div>
+          <div class="portfolio-label">The French Bob</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="bridal" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Bridal updo" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Bridal</div>
+          <div class="portfolio-label">Romantic Updo</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="colour" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1522337094846-8a818192de1f?w=600&q=80" alt="Rose gold colour" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Colour</div>
+          <div class="portfolio-label">Rose Gold Melt</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="cut" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" alt="Layered cut" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Cut</div>
+          <div class="portfolio-label">Cascading Layers</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="colour" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1617696618580-0bef23fe2e1a?w=600&q=80" alt="Platinum blonde" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Colour</div>
+          <div class="portfolio-label">Platinum Blonde</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="bridal" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80" alt="Bridal half-up" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Bridal</div>
+          <div class="portfolio-label">Bohemian Half-Up</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="cut" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Textured pixie" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Cut</div>
+          <div class="portfolio-label">Textured Pixie</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-cat="colour" onclick="openLightbox(this)">
+      <img src="https://images.unsplash.com/photo-1513721032312-6a18a42c8763?w=600&q=80" alt="Brunette highlights" loading="lazy"/>
+      <div class="portfolio-overlay">
+        <div>
+          <div class="portfolio-sublabel">Colour</div>
+          <div class="portfolio-label">Chocolate Highlights</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="fade-up">
+    <p class="section-eyebrow">Meet the Artists</p>
+    <h2 class="section-heading">Behind every look, a <em>master</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80" alt="Priya Sharma"/>
+      <div class="team-name">Priya Sharma</div>
+      <div class="team-role">Creative Director</div>
+      <p class="team-bio">Paris-trained with 14 years of experience in couture colour and editorial styling. Priya's balayage work has appeared in Vogue India.</p>
+    </div>
+    <div class="team-card fade-up">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Aryan Mehta"/>
+      <div class="team-name">Aryan Mehta</div>
+      <div class="team-role">Senior Stylist</div>
+      <p class="team-bio">Specialising in precision geometric cuts and men's grooming, Aryan brings a sculptor's eye to every client he works with.</p>
+    </div>
+    <div class="team-card fade-up">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Kavya Nair"/>
+      <div class="team-name">Kavya Nair</div>
+      <div class="team-role">Bridal Specialist</div>
+      <p class="team-bio">With 200+ brides styled across Punjab, Kavya is renowned for her intricate updos and her ability to make every bride feel effortlessly beautiful.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="fade-up">
+    <p class="section-eyebrow">Client Love</p>
+    <h2 class="section-heading">Stories from our <em>guests</em></h2>
+  </div>
+  <div class="testimonial-grid fade-up">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Priya understood exactly what I wanted before I even finished explaining. My balayage has never looked this natural and dimensional."</p>
+      <div class="testimonial-author">— Simran K., Ludhiana</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Kavya made my wedding hair dreams real. She's patient, talented, and genuinely cares. Couldn't have imagined a better stylist for our day."</p>
+      <div class="testimonial-author">— Meenakshi R., Chandigarh</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Finally a salon that doesn't cut more than I asked for. Aryan's precision cut gave me exactly the shape I wanted — and I left feeling like myself, but elevated."</p>
+      <div class="testimonial-author">— Dhruv T., Amritsar</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <p class="section-eyebrow" style="color:var(--rose-gold); margin-bottom:14px;">Reserve Your Chair</p>
+  <h2 class="section-heading">Ready for your <em>transformation?</em></h2>
+  <p class="booking-sub">Choose a service and preferred date — we'll confirm within 2 hours.</p>
+  <form class="booking-form" onsubmit="handleBook(event)">
+    <input type="text" placeholder="Your Name" required aria-label="Name"/>
+    <select aria-label="Service">
+      <option value="" disabled selected>Choose Service</option>
+      <option>Precision Cut</option>
+      <option>Colour & Balayage</option>
+      <option>Keratin Treatment</option>
+      <option>Scalp Ritual</option>
+      <option>Bridal Styling</option>
+      <option>Hair Extensions</option>
+    </select>
+    <input type="date" aria-label="Date" min=""/>
+    <button type="submit" class="btn-book">Book Now</button>
+  </form>
+  <p id="bookingMsg" style="color:var(--rose-gold); margin-top:20px; font-size:0.9rem; font-family:'Cormorant Garamond',serif; font-style:italic; display:none;">✓ Request received! We'll confirm your appointment shortly.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#home" class="footer-logo">Lumière<span>.</span></a>
+      <p class="footer-tagline">A hair studio where craft meets care — in the heart of Ludhiana, Punjab.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Studio</div>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Hours</div>
+      <ul>
+        <li><a href="#">Mon – Fri: 10am – 8pm</a></li>
+        <li><a href="#">Saturday: 9am – 9pm</a></li>
+        <li><a href="#">Sunday: 10am – 6pm</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@lumierehair.in">hello@lumierehair.in</a></li>
+        <li><a href="#">Model Town, Ludhiana</a></li>
+        <li><a href="#">Punjab – 141002</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lumière Hair Studio. All rights reserved.</span>
+    <span style="color:var(--rose-gold);">Made with ✂ in Ludhiana</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="Portfolio image"/>
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Booking
+  document.querySelector('input[type=date]').min = new Date().toISOString().split('T')[0];
+  function handleBook(e) {
+    e.preventDefault();
+    const msg = document.getElementById('bookingMsg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+
+  // Portfolio filter
+  function filterPortfolio(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Lightbox
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lightboxImg').src = img.src.replace('w=600', 'w=1200');
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // Intersection observer: fade-up + scissor lines
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const scissorObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.scissor-line').forEach(l => l.classList.add('animate'));
+        scissorObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.scissor-divider').forEach(el => scissorObs.observe(el));
+</script>
+</body>
+</html>
